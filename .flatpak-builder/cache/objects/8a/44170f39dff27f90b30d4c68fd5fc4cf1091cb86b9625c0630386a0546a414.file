@@ -1,0 +1,10 @@
+[Application]
+name=com.microsoft.Office
+runtime=org.freedesktop.Platform/x86_64/23.08
+sdk=org.freedesktop.Sdk/x86_64/23.08
+command=office.sh
+
+[Context]
+shared=network;ipc;
+sockets=x11;wayland;
+filesystems=home;

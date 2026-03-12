@@ -1,0 +1,24 @@
+app-id: com.microsoft.Office
+runtime: org.freedesktop.Platform
+runtime-version: '23.08'
+sdk: org.freedesktop.Sdk
+command: office.sh
+
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --share=network
+  - --filesystem=home
+
+modules:
+  - name: office-launcher
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 office.sh /app/bin/office.sh
+      - install -Dm644 OfficeSetup.exe /app/extra/OfficeSetup.exe
+    sources:
+      - type: file
+        path: office.sh
+      - type: file
+        path: files/OfficeSetup.exe

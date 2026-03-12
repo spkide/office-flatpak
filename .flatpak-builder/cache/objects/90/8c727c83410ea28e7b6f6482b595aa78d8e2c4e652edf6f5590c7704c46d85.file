@@ -1,0 +1,37 @@
+{
+  "id" : "com.microsoft.Office",
+  "runtime" : "org.freedesktop.Platform",
+  "runtime-version" : "23.08",
+  "runtime-commit" : "065c61a337f78034498ad18e2707dacb6852823b150488b9f5c95e1548f70ab5",
+  "sdk" : "org.freedesktop.Sdk",
+  "sdk-commit" : "f7bd662b000ec1a857b81d8fc158295493cc79b7286bae2c99ee357ab7ef17db",
+  "command" : "office.sh",
+  "modules" : [
+    {
+      "name" : "office-launcher",
+      "buildsystem" : "simple",
+      "sources" : [
+        {
+          "path" : "office.sh",
+          "type" : "file"
+        },
+        {
+          "path" : "files/OfficeSetup.exe",
+          "type" : "file"
+        }
+      ],
+      "build-commands" : [
+        "install -Dm755 office.sh /app/bin/office.sh",
+        "install -Dm644 OfficeSetup.exe /app/extra/OfficeSetup.exe"
+      ]
+    }
+  ],
+  "finish-args" : [
+    "--share=ipc",
+    "--socket=x11",
+    "--socket=wayland",
+    "--share=network",
+    "--filesystem=home"
+  ],
+  "source-date-epoch" : 1773290745
+}
